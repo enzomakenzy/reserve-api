@@ -1,28 +1,27 @@
 import { Injectable } from "@nestjs/common";
-import { User, UserRole } from "../entities/user";
+import { User } from "../entities/user";
 import { UsersRepository } from "../repositories/users.repository";
 import { UserEmailAlreadyExistsError } from "./errors/user-email-already-exists.error";
 import { HashGenerator } from "@/infra/cryptography/hash-generator";
 
-interface CreateUserUseCaseRequest {
+interface RegisterCommonUserUseCaseRequest {
   name: string;
   email: string;
   password: string;
-  role: UserRole;
 }
 
-interface CreateUserUseCaseResponse {
+interface RegisterCommonUserUseCaseResponse {
   user: User;
 }
 
 @Injectable()
-export class CreateUserUseCase {
+export class RegisterCommonUserUseCase {
   constructor(
     private usersRepository: UsersRepository,
     private hashGenerator: HashGenerator
   ) {}
 
-  async execute({ name, email, password, role }: CreateUserUseCaseRequest): Promise<CreateUserUseCaseResponse> {
+  async execute({ name, email, password }: RegisterCommonUserUseCaseRequest): Promise<RegisterCommonUserUseCaseResponse> {
     const userWithSameEmail = await this.usersRepository.findByEmail(email);
 
     if (userWithSameEmail) {
@@ -35,7 +34,7 @@ export class CreateUserUseCase {
       name,
       email,
       password: hashedPassword,
-      role
+      role: "COMMON"
     });
 
     return { user };

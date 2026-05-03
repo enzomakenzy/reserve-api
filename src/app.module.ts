@@ -3,6 +3,8 @@ import { ConfigModule } from "@nestjs/config";
 import { envSchema } from "./infra/env/env";
 import { EnvModule } from "./infra/env/env.module";
 import { CryptographyModule } from "./infra/cryptography/cryptography.module";
+import { UsersModule } from "./modules/users/users.module";
+import { DatabaseModule } from "./infra/database/prisma.module";
 
 @Module({
   imports: [
@@ -11,7 +13,9 @@ import { CryptographyModule } from "./infra/cryptography/cryptography.module";
       validate: (env) => envSchema.parse(env),
       isGlobal: true
     }),
-    CryptographyModule
+    DatabaseModule,
+    CryptographyModule,
+    UsersModule
   ],
   controllers: [],
   providers: []
