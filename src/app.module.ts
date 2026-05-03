@@ -5,6 +5,7 @@ import { EnvModule } from "./infra/env/env.module";
 import { CryptographyModule } from "./infra/cryptography/cryptography.module";
 import { UsersModule } from "./modules/users/users.module";
 import { DatabaseModule } from "./infra/database/prisma.module";
+import { AuthModule } from "./infra/auth/auth.module";
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { DatabaseModule } from "./infra/database/prisma.module";
       isGlobal: true
     }),
     DatabaseModule,
+    AuthModule,
     CryptographyModule,
     UsersModule
   ],
