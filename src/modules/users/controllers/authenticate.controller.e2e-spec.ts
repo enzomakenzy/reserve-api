@@ -6,7 +6,7 @@ import { UserFactory } from "@test/factories/make-user";
 import { hash } from "bcryptjs";
 import request from "supertest";
 
-describe("Authenticate E2E", () => {
+describe("Authenticate (E2E)", () => {
   let app: INestApplication;
   let usersFactory: UserFactory;
 
@@ -25,7 +25,7 @@ describe("Authenticate E2E", () => {
     await app.close();
   });
 
-  test("[POST] /auth", async () => {
+  test("[POST] /auth/login", async () => {
     const passwordHash = await hash("Gondor123!", 8);
 
     const user = await usersFactory.makePrismaUser({
@@ -33,7 +33,7 @@ describe("Authenticate E2E", () => {
     });
 
     const result = await request(app.getHttpServer())
-      .post("/auth")
+      .post("/auth/login")
       .send({
         email: user.email,
         password: "Gondor123!"
