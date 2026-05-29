@@ -29,6 +29,7 @@ export class InMemoryUsersRepository implements UsersRepository {
     const user: User = {
       ...data,
       id: randomUUID(),
+      role:  data.role ?? "COMMON",
       createdAt: new Date(),
     };
 

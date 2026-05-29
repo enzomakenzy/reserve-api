@@ -1,5 +1,6 @@
 import { User as PrismaUser } from "@/generated/prisma/client"
+import { UserUncheckedCreateInput } from "@/generated/prisma/models";
 
 export type User = PrismaUser;
-export type CreateUserData = Omit<User,  "id" | "createdAt" | "updatedAt">;
+export type CreateUserData = UserUncheckedCreateInput;
 export type UserRole = User["role"];
