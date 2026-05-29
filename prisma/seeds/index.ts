@@ -10,12 +10,13 @@ const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 async function seed() {
-  const passwordHash = await hash("ReseveAPI123!", 8);
+  const passwordHash = await hash("ReserveAPI123!", 8);
 
   await prisma.user.create({
     data: {
       name: "John Doe",
       email: "johndoe@email.com",
+      role: "ADMIN",
       password: passwordHash
     }
   });
