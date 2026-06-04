@@ -6,6 +6,7 @@ import { InvalidResourceTypeError } from "./errors/invalid-resource-type.error";
 interface CreateResourceUseCaseRequest {
   name: string;
   type: ResourceType;
+  isActive: boolean;
 } 
 
 interface CreateResourceUseCaseResponse {
@@ -16,14 +17,15 @@ interface CreateResourceUseCaseResponse {
 export class CreateResourceUseCase {
   constructor(private resourcesRepository: ResourcesRepository) {}
 
-  async execute({ name, type }: CreateResourceUseCaseRequest): Promise<CreateResourceUseCaseResponse> {
+  async execute({ name, type, isActive }: CreateResourceUseCaseRequest): Promise<CreateResourceUseCaseResponse> {
     if (type !== "ROOM" && type !== "EQUIPMENT") {
       throw new InvalidResourceTypeError();
     }
 
     const resource = await this.resourcesRepository.create({
       name,
-      type
+      type,
+      isActive
     });
 
     return { resource };
