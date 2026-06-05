@@ -2,10 +2,10 @@ import z from "zod";
 
 export const createResourceBodySchema = z.object({
   name: z
-    .string()
+    .string("The resource name is required")
     .trim()
-    .min(3, "O nome deve ter pelo menos 3 caracteres")
-    .max(175, "O nome deve ter no máximo 175 caracteres"),
+    .min(3, "The resource name must be at least 3 characters")
+    .max(175, "The resource name must be at most 175 characters"),
   type: z
     .enum(["ROOM", "EQUIPMENT"], "The resource type is required"),
   isActive: z

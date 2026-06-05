@@ -7,7 +7,7 @@ import { createResourceBodySchema, type CreateResourceBodyDTO } from "../dtos/cr
 import { ZodValidationPipe } from "@/infra/pipes/zod-validation.pipe";
 import { InvalidResourceTypeError } from "../use-cases/errors/invalid-resource-type.error";
 
-@Controller()
+@Controller("/resources")
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class CreateResourceController {
   constructor(private createResourceUseCase: CreateResourceUseCase) {}

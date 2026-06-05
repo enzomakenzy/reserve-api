@@ -6,6 +6,7 @@ import { CryptographyModule } from "./infra/cryptography/cryptography.module";
 import { UsersModule } from "./modules/users/users.module";
 import { DatabaseModule } from "./infra/database/prisma.module";
 import { AuthModule } from "./infra/auth/auth.module";
+import { ResourcesModule } from "./modules/resources/resources.module";
 
 @Module({
   imports: [
@@ -17,7 +18,8 @@ import { AuthModule } from "./infra/auth/auth.module";
     DatabaseModule,
     AuthModule,
     CryptographyModule,
-    UsersModule
+    UsersModule,
+    ResourcesModule
   ],
   controllers: [],
   providers: []
