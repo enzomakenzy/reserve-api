@@ -3,15 +3,21 @@ import { CreateResourceController } from "./controllers/create-resource.controll
 import { CreateResourceUseCase } from "./use-cases/create-resource.use-case";
 import { ResourcesRepository } from "./repositories/resources.repository";
 import { PrismaResourcesRepository } from "./database/prisma/repositories/prisma-resources.repository";
+import { FetchResourcesController } from "./controllers/fetch-resources.controller";
+import { FetchResourcesUseCase } from "./use-cases/fetch-resources.use-case";
+import { UsersModule } from "../users/users.module";
 
 @Module({
   controllers: [
-    CreateResourceController
+    CreateResourceController,
+    FetchResourcesController
   ],
   providers: [
     CreateResourceUseCase,
+    FetchResourcesUseCase,
 
     { provide: ResourcesRepository, useClass: PrismaResourcesRepository }
   ],
+  imports: [UsersModule]
 })
 export class ResourcesModule {}
