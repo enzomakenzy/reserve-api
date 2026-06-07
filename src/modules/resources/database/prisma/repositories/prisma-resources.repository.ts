@@ -1,11 +1,43 @@
+import { Prisma } from "@/generated/prisma/client";
 import { PrismaService } from "@/infra/database/prisma/prisma.service";
+import { RESOURCES_PER_PAGE } from "@/infra/utils/resources-per-page";
 import { CreateResourceData, Resource } from "@/modules/resources/entities/resource";
-import { ResourcesRepository } from "@/modules/resources/repositories/resources.repository";
+import { FilterResourceParams, ResourcesRepository } from "@/modules/resources/repositories/resources.repository";
 import { Injectable } from "@nestjs/common";
 
 @Injectable()
 export class PrismaResourcesRepository implements ResourcesRepository {
   constructor(private prisma: PrismaService) {}
+  
+  async findMany({ page, query, type }: FilterResourceParams): Promise<{ items: Resource[]; total: number; }> {
+    const where: Prisma.ResourceWhereInput = {};
+
+    if (query) {
+      where.name = { contains: query, mode: "insensitive" };
+    }
+
+    if (type) {
+      where.type = type;
+    }
+
+    const [resources, total] = await Promise.all([
+      this.prisma.resource.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        take: RESOURCES_PER_PAGE,
+        skip: (page - 1) * RESOURCES_PER_PAGE
+      }),
+
+      this.prisma.resource.count({
+        where
+      })
+    ]);
+
+    return {
+      items: resources,
+      total
+    };
+  }
   
   async create(resourceData: CreateResourceData): Promise<Resource> {
     const resource = await this.prisma.resource.create({
