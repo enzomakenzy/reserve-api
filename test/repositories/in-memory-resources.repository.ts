@@ -1,3 +1,4 @@
+import { RESOURCES_PER_PAGE } from "@/infra/utils/resources-per-page";
 import { CreateResourceData, Resource } from "@/modules/resources/entities/resource";
 import { FilterResourceParams, ResourcesRepository } from "@/modules/resources/repositories/resources.repository";
 import { randomUUID } from "crypto";
@@ -14,16 +15,15 @@ export class InMemoryResourcesRepository implements ResourcesRepository {
       filteredItems = this.items.filter((item) => item.name.toLowerCase().includes(lowerQuery));
     }
     
-    if (type !== "ALL") {
+    if (type) {
       filteredItems = filteredItems.filter((item) => item.type === type);
     }
     
     const total = filteredItems.length;
     
-    const itemsPerPage = 20;
     const safePage = Math.max(1, page);
-    const startIndex = (safePage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
+    const startIndex = (safePage - 1) * RESOURCES_PER_PAGE;
+    const endIndex = startIndex + RESOURCES_PER_PAGE;
 
     const items = filteredItems.slice(startIndex, endIndex);
 

@@ -3,7 +3,7 @@ import { CreateResourceData, Resource, ResourceType } from "../entities/resource
 export interface FilterResourceParams {
   page: number;
   query?: string;
-  type: "ALL" | ResourceType
+  type?: ResourceType;
 }
 
 export abstract class ResourcesRepository {

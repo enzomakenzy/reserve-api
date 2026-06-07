@@ -1,11 +1,12 @@
 import { Injectable } from "@nestjs/common";
 import { ResourcesRepository } from "../repositories/resources.repository";
 import { Resource, ResourceType } from "../entities/resource";
+import { RESOURCES_PER_PAGE } from "@/infra/utils/resources-per-page";
 
 interface FetchResourcesUseCaseRequest {
   page?: number;
   query?: string;
-  type?: "ALL" | ResourceType;
+  type?: ResourceType;
 }
 
 interface FetchResourcesUseCaseResponse {
@@ -22,21 +23,19 @@ interface FetchResourcesUseCaseResponse {
 export class FetchResourcesUseCase {
   constructor(private resourcesRepository: ResourcesRepository) {}
 
-  async execute({ page = 1, query, type = "ALL" }: FetchResourcesUseCaseRequest = {}): Promise<FetchResourcesUseCaseResponse> {
+  async execute({ page = 1, query, type }: FetchResourcesUseCaseRequest = {}): Promise<FetchResourcesUseCaseResponse> {
     if (page < 1) {
       page = 1;
     }
     
     const { items, total } = await this.resourcesRepository.findMany({ page, query, type });
 
-    const itemsPerPage = 20;
-
     return {
       meta: {
         page,
-        perPage: itemsPerPage,
+        perPage: RESOURCES_PER_PAGE,
         total: total,
-        totalPages: Math.ceil(total / itemsPerPage)
+        totalPages: Math.ceil(total / RESOURCES_PER_PAGE)
       },
       resources: items
     };
