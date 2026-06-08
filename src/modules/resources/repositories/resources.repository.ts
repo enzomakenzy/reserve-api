@@ -8,5 +8,6 @@ export interface FilterResourceParams {
 
 export abstract class ResourcesRepository {
   abstract findMany(params: FilterResourceParams): Promise<{ items: Resource[], total: number }>;
+  abstract findById(id: string): Promise<Resource | null>;
   abstract create(resource: CreateResourceData): Promise<Resource>;
 }

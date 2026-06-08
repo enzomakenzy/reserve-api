@@ -4,6 +4,7 @@ import { RESOURCES_PER_PAGE } from "@/infra/utils/resources-per-page";
 import { CreateResourceData, Resource } from "@/modules/resources/entities/resource";
 import { FilterResourceParams, ResourcesRepository } from "@/modules/resources/repositories/resources.repository";
 import { Injectable } from "@nestjs/common";
+import { PrismaResourceMapper } from "../mappers/prisma-resources.mapper";
 
 @Injectable()
 export class PrismaResourcesRepository implements ResourcesRepository {
@@ -34,9 +35,21 @@ export class PrismaResourcesRepository implements ResourcesRepository {
     ]);
 
     return {
-      items: resources,
+      items: resources.map((item) => PrismaResourceMapper.toDomain(item)),
       total
     };
+  }
+
+  async findById(id: string): Promise<Resource | null> {
+    const resource = await this.prisma.resource.findUnique({
+      where: { id }
+    });
+
+    if (!resource) {
+      return null;
+    }
+
+    return PrismaResourceMapper.toDomain(resource);
   }
   
   async create(resourceData: CreateResourceData): Promise<Resource> {
@@ -48,6 +61,6 @@ export class PrismaResourcesRepository implements ResourcesRepository {
       }
     });
 
-    return resource;
+    return PrismaResourceMapper.toDomain(resource);
   }
 }

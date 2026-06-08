@@ -5,13 +5,13 @@ import { randomUUID } from "crypto";
 
 export class InMemoryResourcesRepository implements ResourcesRepository {
   public items: Resource[] = [];
-
+  
   async findMany({ page, query, type }: FilterResourceParams): Promise<{ items: Resource[]; total: number; }> {
     let filteredItems = this.items;
     
     if (query) {
       const lowerQuery = query.toLowerCase();
-
+      
       filteredItems = this.items.filter((item) => item.name.toLowerCase().includes(lowerQuery));
     }
     
@@ -30,16 +30,26 @@ export class InMemoryResourcesRepository implements ResourcesRepository {
     return { items, total };
   }
   
+  async findById(id: string): Promise<Resource | null> {
+    const resource = this.items.find((item) => item.id === id);
+
+    if (!resource) {
+      return null;
+    }
+
+    return resource;
+  }
+
   async create(data: CreateResourceData): Promise<Resource> {
-    const resource: Resource = {
+    const resource = Resource.create({
       ...data,
       id: randomUUID(),
       isActive: data.isActive ?? true,
-      createdAt: new Date(),
-    };
+      createdAt: new Date()
+    });
 
     this.items.push(resource);
-
+    
     return resource;
   }
 }
