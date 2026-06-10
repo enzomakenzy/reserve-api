@@ -56,11 +56,23 @@ export class PrismaResourcesRepository implements ResourcesRepository {
     const resource = await this.prisma.resource.create({
       data: {
         name: resourceData.name,
-        type: resourceData.type,
-        isActive: resourceData.isActive,
+        type: resourceData.type
       }
     });
 
     return PrismaResourceMapper.toDomain(resource);
+  }
+
+  async save(resource: Resource): Promise<Resource> {
+    const updatedResource = await this.prisma.resource.update({
+      where: { id: resource.id },
+      data: {
+        name: resource.name,
+        type: resource.type,
+        isActive: resource.isActive
+      }
+    });
+
+    return PrismaResourceMapper.toDomain(updatedResource);
   }
 }

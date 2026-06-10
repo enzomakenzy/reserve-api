@@ -6,15 +6,19 @@ import { PrismaResourcesRepository } from "./database/prisma/repositories/prisma
 import { FetchResourcesController } from "./controllers/fetch-resources.controller";
 import { FetchResourcesUseCase } from "./use-cases/fetch-resources.use-case";
 import { UsersModule } from "../users/users.module";
+import { ToggleResourceController } from "./controllers/toggle-resource.controller";
+import { ToggleResourceUseCase } from "./use-cases/toggle-resource.use-case";
 
 @Module({
   controllers: [
     CreateResourceController,
-    FetchResourcesController
+    FetchResourcesController,
+    ToggleResourceController
   ],
   providers: [
     CreateResourceUseCase,
     FetchResourcesUseCase,
+    ToggleResourceUseCase,
 
     { provide: ResourcesRepository, useClass: PrismaResourcesRepository }
   ],
