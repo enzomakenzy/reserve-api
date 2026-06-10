@@ -14,7 +14,6 @@ describe("Create Resource Use Case", () => {
     const { resource } = await sut.execute({
       name: "Projetor Epson PowerLite X1",
       type: "EQUIPMENT",
-      isActive: true,
     });
 
     expect(resource.name).toEqual("Projetor Epson PowerLite X1");

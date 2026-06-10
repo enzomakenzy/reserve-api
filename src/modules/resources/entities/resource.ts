@@ -6,7 +6,12 @@ export type ResourceType = "ROOM" | "EQUIPMENT";
 export interface CreateResourceData {
   name: string;
   type: ResourceType;
-  isActive: boolean;
+}
+
+export interface UpdateResourceData {
+  name?: string;
+  type?: ResourceType;
+  isActive?: boolean;
 }
 
 export class Resource {

@@ -44,12 +44,20 @@ export class InMemoryResourcesRepository implements ResourcesRepository {
     const resource = Resource.create({
       ...data,
       id: randomUUID(),
-      isActive: data.isActive ?? true,
+      isActive: true,
       createdAt: new Date()
     });
 
     this.items.push(resource);
     
+    return resource;
+  }
+
+  async save(resource: Resource): Promise<Resource> {
+    const resourceIndex = this.items.findIndex((item) => item.id === resource.id);
+
+    this.items[resourceIndex] = resource;
+
     return resource;
   }
 }
