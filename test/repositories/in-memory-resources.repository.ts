@@ -42,10 +42,10 @@ export class InMemoryResourcesRepository implements ResourcesRepository {
 
   async create(data: CreateResourceData): Promise<Resource> {
     const resource = Resource.create({
-      ...data,
       id: randomUUID(),
       isActive: true,
-      createdAt: new Date()
+      createdAt: new Date(),
+      ...data
     });
 
     this.items.push(resource);

@@ -1,6 +1,6 @@
 import { RegisterCommonUserUseCase } from "./register-common-user.use-case";
-import { InMemoryUsersRepository } from "test/repositories/in-memory-users.repository";
-import { FakeHasher } from "test/cryptography/fake-hasher";
+import { InMemoryUsersRepository } from "@test/repositories/in-memory-users.repository";
+import { FakeHasher } from "@test/cryptography/fake-hasher";
 import { beforeEach, describe, expect, it } from "vitest";
 import { UserEmailAlreadyExistsError } from "./errors/user-email-already-exists.error";
 import { makeUser } from "@test/factories/make-user";
