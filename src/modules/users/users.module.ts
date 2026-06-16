@@ -25,6 +25,9 @@ import { GetOwnProfileUseCase } from "./use-cases/get-own-profile.use-case";
     GetOwnProfileUseCase,
 
     { provide: UsersRepository, useClass: PrismaUsersRepository }
+  ],
+  exports: [
+    UsersRepository
   ]
 })
 export class UsersModule {}

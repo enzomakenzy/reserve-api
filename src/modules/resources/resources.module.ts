@@ -22,6 +22,9 @@ import { ToggleResourceUseCase } from "./use-cases/toggle-resource.use-case";
 
     { provide: ResourcesRepository, useClass: PrismaResourcesRepository }
   ],
-  imports: [UsersModule]
+  imports: [UsersModule],
+  exports: [
+    ResourcesRepository
+  ]
 })
 export class ResourcesModule {}
