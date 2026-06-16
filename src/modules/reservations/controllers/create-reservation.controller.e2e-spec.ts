@@ -64,9 +64,13 @@ describe("Create Reservation (E2E)", () => {
         resourceId: resource.id
       });
 
-    console.log(result);
-
     expect(result.statusCode).toEqual(201);
 
+    const reservation = await prisma.reservation.findFirst();
+
+    expect(reservation?.startDate).toEqual(new Date(2026, 1, 1, 10));
+    expect(reservation?.endDate).toEqual(new Date(2026, 1, 1, 13));
+    expect(reservation?.userId).toEqual(user.id);
+    expect(reservation?.resourceId).toEqual(resource.id);
   });
 });
