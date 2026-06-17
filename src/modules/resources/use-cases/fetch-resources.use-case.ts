@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { ResourcesRepository } from "../repositories/resources.repository";
 import { Resource, ResourceType } from "../entities/resource";
-import { RESOURCES_PER_PAGE } from "@/infra/utils/resources-per-page";
+import { RESOURCES_PER_PAGE } from "@/infra/constants/resources-per-page";
 
 interface FetchResourcesUseCaseRequest {
   page?: number;

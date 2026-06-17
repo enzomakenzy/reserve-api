@@ -4,14 +4,14 @@ import { faker } from "@faker-js/faker";
 import { Injectable } from "@nestjs/common";
 
 export function makeResource(override: Partial<Resource> = {}): Resource {
-  const resource: Resource = {
+  const resource = Resource.create({
     id: faker.string.uuid(),
     name: faker.person.fullName(),
     type: "EQUIPMENT",
     isActive: true,
     createdAt: new Date(),
     ...override
-  };
+  });
 
   return resource;
 }

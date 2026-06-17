@@ -1,4 +1,4 @@
-import { RESOURCES_PER_PAGE } from "@/infra/utils/resources-per-page";
+import { RESOURCES_PER_PAGE } from "@/infra/constants/resources-per-page";
 import { CreateResourceData, Resource } from "@/modules/resources/entities/resource";
 import { FilterResourceParams, ResourcesRepository } from "@/modules/resources/repositories/resources.repository";
 import { randomUUID } from "crypto";
