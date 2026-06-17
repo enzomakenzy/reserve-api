@@ -1,0 +1,1 @@
+export const RESERVATIONS_PER_PAGE = 20;
