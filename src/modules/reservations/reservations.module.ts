@@ -7,6 +7,8 @@ import { PrismaReservationsRepository } from "./database/prisma/repositories/pri
 import { CreateReservationUseCase } from "./use-cases/create-reservation.use-case";
 import { FetchUserReservationsController } from "./controllers/fetch-user-reservations.controller";
 import { FetchUserReservationsUseCase } from "./use-cases/fetch-user-reservations.use-case";
+import { CancelReservationController } from "./controllers/cancel-reservation.controller";
+import { CancelReservationUseCase } from "./use-cases/cancel-reservation.use-case";
 
 @Module({
   imports: [
@@ -15,11 +17,13 @@ import { FetchUserReservationsUseCase } from "./use-cases/fetch-user-reservation
   ],
   controllers: [
     CreateReservationController,
-    FetchUserReservationsController
+    FetchUserReservationsController,
+    CancelReservationController
   ],
   providers: [
     CreateReservationUseCase,
     FetchUserReservationsUseCase,
+    CancelReservationUseCase,
 
     { provide: ReservationsRepository, useClass: PrismaReservationsRepository }
   ]
