@@ -18,12 +18,11 @@ export class CreateResourceController {
   @UsePipes(new ZodValidationPipe(createResourceBodySchema))
   async handle(@Body() body: CreateResourceBodyDTO) {
     try {
-      const { name, type, isActive } = body;
+      const { name, type } = body;
       
       await this.createResourceUseCase.execute({
         name, 
-        type,
-        isActive
+        type
       });
 
       return;
