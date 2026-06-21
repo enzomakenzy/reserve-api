@@ -5,7 +5,17 @@ import { randomUUID } from "crypto";
 
 export class InMemoryReservationRespository implements ReservationsRepository {
   public items: Reservation[] = [];
+  
+  async findById(id: string): Promise<Reservation | null> {
+    const reservation = this.items.find((item) => item.id === id);
 
+    if (!reservation) {
+      return null;
+    }
+
+    return reservation;
+  }
+  
   async findConflict(resourceId: string, startDate: Date, endDate: Date): Promise<Reservation | null> {
     const reservation = this.items.find((item) => (
       item.resourceId === resourceId &&
@@ -21,6 +31,21 @@ export class InMemoryReservationRespository implements ReservationsRepository {
     return reservation;
   }
   
+  async findManyByUserId({ userId, page, status }: FilterReservationParams): Promise<{ items: Reservation[]; total: number; }> {
+    let filteredItems = this.items.filter((item) => item.userId === userId);
+
+    if (status) {
+      filteredItems = filteredItems.filter((item) => item.status === status);
+    }
+
+    const total = filteredItems.length;
+    const safePage = Math.max(1, page);
+    const startIndex = (safePage - 1) * RESERVATIONS_PER_PAGE;
+    const endIndex = startIndex + RESERVATIONS_PER_PAGE;
+    const items = filteredItems.slice(startIndex, endIndex);
+    return { items, total };
+  }
+
   async create({ startDate, endDate, resourceId, userId }: CreateReservationData): Promise<Reservation> {
     const reservation = Reservation.create({
       startDate,
@@ -37,17 +62,11 @@ export class InMemoryReservationRespository implements ReservationsRepository {
     return reservation;
   }
 
-  async findManyByUserId({ userId, page, status }: FilterReservationParams): Promise<{ items: Reservation[]; total: number; }> {
-    let filteredItems = this.items.filter((item) => item.userId === userId);
-    if (status) {
-      // O filtro corrigido que fizemos juntos!
-      filteredItems = filteredItems.filter((item) => item.status === status);
-    }
-    const total = filteredItems.length;
-    const safePage = Math.max(1, page);
-    const startIndex = (safePage - 1) * RESERVATIONS_PER_PAGE;
-    const endIndex = startIndex + RESERVATIONS_PER_PAGE;
-    const items = filteredItems.slice(startIndex, endIndex);
-    return { items, total };
+  async save(reservation: Reservation): Promise<Reservation> {
+    const reservationIndex = this.items.findIndex((item) => item.id === reservation.id);
+
+    this.items[reservationIndex] = reservation;
+
+    return reservation;
   }
 }

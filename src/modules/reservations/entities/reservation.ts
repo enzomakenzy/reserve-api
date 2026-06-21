@@ -1,3 +1,5 @@
+import { ReservationCompletedOrCanceled } from "./errors/reservation-completed-or-canceled.error";
+
 export type ReservationStatus = "PENDING" | "ACTIVE" | "CANCELED" | "COMPLETED";
 
 export interface CreateReservationData {
@@ -15,6 +17,14 @@ export class Reservation {
   userId: string;
   resourceId: string;
   createdAt: Date;
+
+  public cancelReservation() {
+    if (this.status === "COMPLETED" || this.status === "CANCELED") {
+      throw new ReservationCompletedOrCanceled();
+    }
+
+    this.status = "CANCELED";
+  }
 
   static create(data: {
     id: string;
