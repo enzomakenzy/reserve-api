@@ -9,7 +9,19 @@ import { PrismaReservationsMapper } from "../mappers/prisma-reservations.mapper"
 @Injectable()
 export class PrismaReservationsRepository implements ReservationsRepository {
   constructor(private prisma: PrismaService) {}
+  
+  async findById(id: string): Promise<Reservation | null> {
+    const reservation = await this.prisma.reservation.findUnique({
+      where: { id }
+    });
 
+    if (!reservation) {
+      return null;
+    }
+
+    return PrismaReservationsMapper.toDomain(reservation);
+  }
+  
   async findManyByUserId({ userId, page, status }: FilterReservationParams): Promise<{ items: Reservation[]; total: number; }> {
     const [reservations, total] = await Promise.all([
       this.prisma.reservation.findMany({
@@ -41,7 +53,7 @@ export class PrismaReservationsRepository implements ReservationsRepository {
       return null;
     }
 
-    return reservation;
+    return PrismaReservationsMapper.toDomain(reservation);
   }
 
   async create({ startDate, endDate, resourceId, userId }: CreateReservationData): Promise<Reservation> {
@@ -53,7 +65,22 @@ export class PrismaReservationsRepository implements ReservationsRepository {
         userId
       }
     });
+    
+    return PrismaReservationsMapper.toDomain(reservation);
+  }
 
-    return reservation;
+  async save(reservation: Reservation): Promise<Reservation> {
+    const updatedReservation = await this.prisma.reservation.update({
+      where: { id: reservation.id },
+      data: {
+        startDate: reservation.startDate,
+        endDate: reservation.endDate,
+        resourceId: reservation.resourceId,
+        userId: reservation.userId,
+        status: reservation.status
+      }
+    });
+
+    return PrismaReservationsMapper.toDomain(updatedReservation);
   }
 }
