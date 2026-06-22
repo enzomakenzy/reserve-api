@@ -27,10 +27,10 @@ export class InMemoryUsersRepository implements UsersRepository {
 
   async create(data: CreateUserData): Promise<User> {
     const user: User = {
-      ...data,
       id: randomUUID(),
-      role:  data.role ?? "COMMON",
+      role: "COMMON",
       createdAt: new Date(),
+      ...data,
     };
 
     this.items.push(user);

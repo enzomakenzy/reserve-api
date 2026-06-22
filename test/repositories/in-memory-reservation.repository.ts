@@ -46,15 +46,12 @@ export class InMemoryReservationRespository implements ReservationsRepository {
     return { items, total };
   }
 
-  async create({ startDate, endDate, resourceId, userId }: CreateReservationData): Promise<Reservation> {
+  async create(data: CreateReservationData): Promise<Reservation> {
     const reservation = Reservation.create({
-      startDate,
-      endDate,
-      userId,
-      resourceId,
       id: randomUUID(),
       status: "PENDING",
-      createdAt: new Date()
+      createdAt: new Date(),
+      ...data
     });
 
     this.items.push(reservation);
