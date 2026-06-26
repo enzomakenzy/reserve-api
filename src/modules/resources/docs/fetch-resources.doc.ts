@@ -51,8 +51,8 @@ export function FetchResourcesDoc() {
                 properties: {
                   page: { type: "number" },
                   perPage: { type: "number" },
-                  totalPages: { type: "number" },
-                  totalCount: { type: "number" }
+                  total: { type: "number" },
+                  totalPages: { type: "number" }
                 }
               },
               resources: {
