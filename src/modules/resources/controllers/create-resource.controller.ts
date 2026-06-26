@@ -4,13 +4,17 @@ import { Roles } from "@/infra/auth/roles.decorator";
 import { createResourceBodySchema, type CreateResourceBodyDTO } from "../dtos/create-resource.dto";
 import { ZodValidationPipe } from "@/infra/pipes/zod-validation.pipe";
 import { InvalidResourceTypeError } from "../use-cases/errors/invalid-resource-type.error";
+import { ApiTags } from "@nestjs/swagger";
+import { CreateResourceDoc } from "../docs/create-resource.doc";
 
 @Controller("/resources")
+@ApiTags("resources")
 export class CreateResourceController {
   constructor(private createResourceUseCase: CreateResourceUseCase) {}
 
   @Post()
   @HttpCode(201)
+  @CreateResourceDoc()
   @Roles("ADMIN")
   @UsePipes(new ZodValidationPipe(createResourceBodySchema))
   async handle(@Body() body: CreateResourceBodyDTO) {

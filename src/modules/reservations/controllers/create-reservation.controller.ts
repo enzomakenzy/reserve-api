@@ -11,13 +11,17 @@ import { ResourceNotFoundError } from "@/modules/resources/use-cases/errors/reso
 import { Roles } from "@/infra/auth/roles.decorator";
 import { CurrentUser } from "@/infra/auth/current-user.decorator";
 import { type UserPayload } from "@/infra/auth/jwt-strategy.service";
+import { ApiTags } from "@nestjs/swagger";
+import { CreateReservationDoc } from "../docs/create-reservation.doc";
 
 @Controller("/reservations")
+@ApiTags("reservations")
 export class CreateReservationController {
   constructor(private createReservationUseCase: CreateReservationUseCase) {}
 
   @Post()
   @HttpCode(201)
+  @CreateReservationDoc()
   @Roles("ADMIN", "COMMON")
   async handle(
     @Body(new ZodValidationPipe(createReservationBodySchema)) body: CreateReservationBodyDTO, 

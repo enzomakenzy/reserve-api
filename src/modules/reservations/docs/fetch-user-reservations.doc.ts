@@ -1,0 +1,95 @@
+import { UnauthorizedDocStructure } from "@/common/docs/common-responses";
+import { applyDecorators } from "@nestjs/common";
+import { ApiBearerAuth, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiQuery, ApiUnauthorizedResponse } from "@nestjs/swagger";
+
+export function FetchUserReservationsDoc() {
+  return applyDecorators(
+    ApiOperation({ 
+      summary: "Lista as Reservas do Usuário Logado", 
+      description: "Retorna uma lista paginada das reservas pertencentes ao usuário autenticado (obtido via JWT). Permite filtrar pelo status da reserva." 
+    }),
+
+    ApiBearerAuth(),
+
+    ApiQuery({
+      name: "page",
+      required: false,
+      type: "number",
+      description: "Número da página (padrão: 1)",
+      example: 1
+    }),
+    ApiQuery({
+      name: "status",
+      required: false,
+      enum: ["PENDING", "ACTIVE", "CANCELED", "COMPLETED"],
+      description: "Filtra as reservas pelo seu status."
+    }),
+
+    ApiOkResponse({ 
+      description: "Lista de reservas retornada com sucesso.",
+      content: {
+        "application/json": {
+          schema: {
+            type: "object",
+            properties: {
+              meta: {
+                type: "object",
+                properties: {
+                  page: { type: "number" },
+                  perPage: { type: "number" },
+                  totalPages: { type: "number" },
+                  totalCount: { type: "number" }
+                }
+              },
+              reservations: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    id: { type: "string", format: "uuid" },
+                    startDate: { type: "string", format: "date-time" },
+                    endDate: { type: "string", format: "date-time" },
+                    status: { type: "string", enum: ["PENDING", "ACTIVE", "CANCELED", "COMPLETED"] },
+                    resourceId: { type: "string", format: "uuid" },
+                    userId: { type: "string", format: "uuid" },
+                    createdAt: { type: "string", format: "date-time" }
+                  }
+                }
+              }
+            }
+          },
+          examples: {
+            success: {
+              summary: "Exemplo de Retorno",
+              value: {
+                meta: {
+                  page: 1,
+                  perPage: 20,
+                  total: 1,
+                  totalPages: 1
+                },
+                reservations: [
+                  {
+                    id: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+                    startDate: "2026-10-25T14:00:00.000Z",
+                    endDate: "2026-10-25T16:00:00.000Z",
+                    status: "PENDING",
+                    resourceId: "d290f1ee-6c54-4b01-90e6-d701748f0851",
+                    userId: "e445b23d-4c3e-4d43-9831-294c7bdf61c7",
+                    createdAt: "2026-06-25T10:00:00.000Z"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }),
+
+    ApiNotFoundResponse({ 
+      description: "Usuário logado não encontrado no sistema." 
+    }),
+
+    ApiUnauthorizedResponse(UnauthorizedDocStructure)
+  );
+}
