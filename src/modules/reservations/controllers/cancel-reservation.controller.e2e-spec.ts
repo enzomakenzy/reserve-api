@@ -55,15 +55,11 @@ describe("Cancel Reservation (E2E)", () => {
     });
 
     const result = await request(app.getHttpServer())
-      .patch("/reservations/cancel")
-      .set("Authorization", `Bearer ${accessToken}`)
-      .send({
-        reservationId: reservation.id,
-        userId: user.id
-      });
+      .patch(`/reservations/cancel/${reservation.id}`)
+      .set("Authorization", `Bearer ${accessToken}`);
 
     expect(result.statusCode).toEqual(204);
-
+      
     const canceledReservation = await prisma.reservation.findFirst();
 
     expect(canceledReservation).toBeTruthy();

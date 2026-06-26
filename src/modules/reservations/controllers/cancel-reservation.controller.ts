@@ -1,25 +1,36 @@
-import { Body, Controller, HttpCode, NotFoundException, Patch, UnauthorizedException, UsePipes } from "@nestjs/common";
+import { Controller, HttpCode, NotFoundException, Param, Patch, UnauthorizedException, UsePipes } from "@nestjs/common";
 import { CancelReservationUseCase } from "../use-cases/cancel-reservation.use-case";
 import { UserNotFoundError } from "@/modules/users/use-cases/errors/user-not-found.error";
 import { ReservationNotFoundError } from "../use-cases/errors/reservation-not-found.error";
 import { UnauthorizedReservationAccessError } from "../use-cases/errors/unauthorized-reservation-access.error";
 import { ZodValidationPipe } from "@/infra/pipes/zod-validation.pipe";
-import { type CancelReservationBodyDTO, cancelReservationBodySchema } from "../dtos/cancel-reservation.dto";
+import { ApiTags } from "@nestjs/swagger";
+import { CancelReservationDoc } from "../docs/cancel-reservation.doc";
+import { Roles } from "@/infra/auth/roles.decorator";
+import { type IdParamDto, idParamSchema } from "@/infra/https/dtos/id-param.dto";
+import { CurrentUser } from "@/infra/auth/current-user.decorator";
+import { type UserPayload } from "@/infra/auth/jwt-strategy.service";
 
-@Controller("/reservations/cancel")
+@Controller("/reservations/cancel/:id")
+@ApiTags("reservations")
 export class CancelReservationController {
   constructor(private cancelReservationUseCase: CancelReservationUseCase) {}
   
   @Patch()
   @HttpCode(204)
-  @UsePipes(new ZodValidationPipe(cancelReservationBodySchema))
-  async handle(@Body() body: CancelReservationBodyDTO) {
-    try {
-      const { reservationId, userId } = body;
+  @CancelReservationDoc()
+  @Roles("ADMIN", "COMMON")
+  @UsePipes()
+  async handle(
+    @Param("id", new ZodValidationPipe(idParamSchema)) reservationId: IdParamDto,
+    @CurrentUser() userToken: UserPayload
+  ) {
+    const { sub: userId } = userToken;
 
+    try {
       await this.cancelReservationUseCase.execute({
-        reservationId,
-        userId
+        userId,
+        reservationId
       });
 
       return;
