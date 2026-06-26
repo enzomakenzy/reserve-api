@@ -29,10 +29,6 @@ export class FetchUserReservationsUseCase {
   ) {}
 
   async execute({ userId, page = 1, status }: FetchUserReservationsUseCaseRequest): Promise<FetchUserReservationsUseCaseResponse> {
-    if (page < 1) {
-      page = 1;
-    }
-
     const user = await this.usersRespository.findById(userId);
 
     if (!user) {

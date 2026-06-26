@@ -12,8 +12,10 @@ const prisma = new PrismaClient({ adapter });
 async function seed() {
   const passwordHash = await hash("ReserveAPI123!", 8);
 
-  await prisma.user.create({
-    data: {
+  await prisma.user.upsert({
+    where: { email: "johndoe@email.com" },
+    update: {},
+    create: {
       name: "John Doe",
       email: "johndoe@email.com",
       role: "ADMIN",

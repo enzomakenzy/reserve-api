@@ -1,7 +1,7 @@
 import { RESERVATIONS_PER_PAGE } from "@/common/constants/reservations-per-page";
 import { PrismaService } from "@/infra/database/prisma/prisma.service";
 import { Reservation, CreateReservationData } from "@/modules/reservations/entities/reservation";
-import { FilterReservationParams, ReservationsRepository } from "@/modules/reservations/repositories/reservations.repository";
+import { FilterReservationParams, FilterUserReservationParams, ReservationsRepository } from "@/modules/reservations/repositories/reservations.repository";
 import { Injectable } from "@nestjs/common";
 import { PrismaReservationsMapper } from "../mappers/prisma-reservations.mapper";
 
@@ -20,22 +20,24 @@ export class PrismaReservationsRepository implements ReservationsRepository {
 
     return PrismaReservationsMapper.toDomain(reservation);
   }
-  
-  async findManyByUserId({ userId, page, status }: FilterReservationParams): Promise<{ items: Reservation[]; total: number; }> {
-    const [reservations, total] = await Promise.all([
-      this.prisma.reservation.findMany({
-        where: { userId, status },
-        take: RESERVATIONS_PER_PAGE,
-        skip: (page - 1) * RESERVATIONS_PER_PAGE
-      }),
 
-      this.prisma.reservation.count({ where: { userId, status } })
-    ]);
+  async findByResourceIdAndDate(resourceId: string, date: Date): Promise<Reservation[]> {
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
 
-    return {
-      items: reservations.map((item) => PrismaReservationsMapper.toDomain(item)),
-      total
-    };
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
+
+    const reservations = await this.prisma.reservation.findMany({
+      where: {
+        resourceId,
+        status: { not: "CANCELED" },
+        startDate: { lte: endOfDay },
+        endDate: { gte: startOfDay }
+      }
+    });
+
+    return reservations.map((item) => PrismaReservationsMapper.toDomain(item));
   }
   
   async findConflict(resourceId: string, startDate: Date, endDate: Date): Promise<Reservation | null> {
@@ -53,6 +55,40 @@ export class PrismaReservationsRepository implements ReservationsRepository {
     }
 
     return PrismaReservationsMapper.toDomain(reservation);
+  }
+  
+  async findMany({ page, status }: FilterReservationParams): Promise<{ items: Reservation[]; total: number; }> {
+    const [reservations, total] = await Promise.all([
+      this.prisma.reservation.findMany({
+        where: { status },
+        take: RESERVATIONS_PER_PAGE,
+        skip: (page - 1) * RESERVATIONS_PER_PAGE
+      }),
+
+      this.prisma.reservation.count({ where: { status } })
+    ]);
+
+    return {
+      items: reservations.map((item) => PrismaReservationsMapper.toDomain(item)),
+      total
+    };
+  }
+
+  async findManyByUserId({ userId, page, status }: FilterUserReservationParams): Promise<{ items: Reservation[]; total: number; }> {
+    const [reservations, total] = await Promise.all([
+      this.prisma.reservation.findMany({
+        where: { userId, status },
+        take: RESERVATIONS_PER_PAGE,
+        skip: (page - 1) * RESERVATIONS_PER_PAGE
+      }),
+
+      this.prisma.reservation.count({ where: { userId, status } })
+    ]);
+
+    return {
+      items: reservations.map((item) => PrismaReservationsMapper.toDomain(item)),
+      total
+    };
   }
 
   async create({ startDate, endDate, resourceId, userId }: CreateReservationData): Promise<Reservation> {

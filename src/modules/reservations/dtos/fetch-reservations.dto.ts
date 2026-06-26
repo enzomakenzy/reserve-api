@@ -1,6 +1,6 @@
-import z from "zod";
+import * as z from "zod";;
 
-export const fetchUserReservationsQuerySchema = z.object({
+export const fetchReservationsQuerySchema = z.object({
   page: z
     .coerce
     .number("The page must be a number")
@@ -11,4 +11,4 @@ export const fetchUserReservationsQuerySchema = z.object({
     .optional()
 });
 
-export type FetchUserReservationsQueryDTO = z.infer<typeof fetchUserReservationsQuerySchema>;
+export type FetchReservationsQueryDTO = z.infer<typeof fetchReservationsQuerySchema>;
