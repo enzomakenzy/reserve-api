@@ -1,22 +1,27 @@
-import { Controller, Get, HttpCode, NotFoundException, Param, UsePipes } from "@nestjs/common";
+import { Controller, Get, HttpCode, NotFoundException } from "@nestjs/common";
 import { GetOwnProfileUseCase } from "../use-cases/get-own-profile.use-case";
 import { Roles } from "@/infra/auth/roles.decorator";
-import { ZodValidationPipe } from "@/infra/pipes/zod-validation.pipe";
-import { idParamSchema } from "@/infra/https/dtos/id-param.dto";
 import { UserNotFoundError } from "../use-cases/errors/user-not-found.error";
 import { UserPresenter } from "../presenters/user.presenter";
+import { ApiTags } from "@nestjs/swagger";
+import { GetOwnProfileDoc } from "../docs/get-own-profile.doc";
+import { CurrentUser } from "@/infra/auth/current-user.decorator";
+import { type UserPayload } from "@/infra/auth/jwt-strategy.service";
 
 @Controller("/users/me/:id")
+@ApiTags("users")
 export class GetOwnProfileController {
   constructor(private getOwnProfileUseCase: GetOwnProfileUseCase) {}
 
   @Get()
   @HttpCode(200)
   @Roles("ADMIN", "COMMON")
-  @UsePipes(new ZodValidationPipe(idParamSchema))
-  async handle(@Param("id") id: string) {
+  @GetOwnProfileDoc()
+  async handle(@CurrentUser() userToken: UserPayload) {
     try {
-      const result = await this.getOwnProfileUseCase.execute({ userId: id });
+      const { sub: userId } = userToken;
+      
+      const result = await this.getOwnProfileUseCase.execute({ userId });
 
       const { user } = result;
       
