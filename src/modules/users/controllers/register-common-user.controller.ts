@@ -3,8 +3,10 @@ import { RegisterCommonUserUseCase } from "../use-cases/register-common-user.use
 import { ZodValidationPipe } from "@/infra/pipes/zod-validation.pipe";
 import { type CreateUserDTO, createUserSchema } from "../dtos/register-user.dto";
 import { UserEmailAlreadyExistsError } from "../use-cases/errors/user-email-already-exists.error";
+import { Public } from "@/infra/auth/public.decorator";
 
 @Controller("/users/common")
+@Public()
 export class RegisterCommonUserController {
   constructor(private registerCommonUserUseCase: RegisterCommonUserUseCase) {}
 

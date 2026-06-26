@@ -3,8 +3,10 @@ import { Body, Controller, HttpCode, Post, UnauthorizedException, UsePipes } fro
 import { type authenticateBodyDTO, authenticateBodySchema } from "../dtos/authentication.dto";
 import { AuthenticateUseCase } from "../use-cases/authenticate.use-case";
 import { WrongCredentialsError } from "../use-cases/errors/wrong-credentials.error";
+import { Public } from "@/infra/auth/public.decorator";
 
 @Controller("/auth/login")
+@Public()
 export class AuthenticateController {
   constructor(private authenticateUseCase: AuthenticateUseCase) {}
   

@@ -8,6 +8,9 @@ import { DatabaseModule } from "./infra/database/prisma.module";
 import { AuthModule } from "./infra/auth/auth.module";
 import { ResourcesModule } from "./modules/resources/resources.module";
 import { ReservationsModule } from "./modules/reservations/reservations.module";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtAuthGuard } from "./infra/auth/jwt-auth.guard";
+import { ScheduleModule } from "@nestjs/schedule";
 
 @Module({
   imports: [
@@ -16,6 +19,7 @@ import { ReservationsModule } from "./modules/reservations/reservations.module";
       validate: (env) => envSchema.parse(env),
       isGlobal: true
     }),
+    ScheduleModule.forRoot(),
     DatabaseModule,
     AuthModule,
     CryptographyModule,
@@ -24,6 +28,11 @@ import { ReservationsModule } from "./modules/reservations/reservations.module";
     ReservationsModule
   ],
   controllers: [],
-  providers: []
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard
+    }
+  ]
 })
 export class AppModule {}

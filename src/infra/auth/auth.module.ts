@@ -5,6 +5,9 @@ import { JwtModule } from "@nestjs/jwt";
 import { ConfigService } from "@nestjs/config";
 import { EnvDTO } from "../env/env";
 import { JwtStrategyService } from "./jwt-strategy.service";
+import { APP_GUARD } from "@nestjs/core";
+import { JwtAuthGuard } from "./jwt-auth.guard";
+import { RolesGuard } from "./roles.guard";
 
 @Module({
   imports: [
@@ -23,6 +26,10 @@ import { JwtStrategyService } from "./jwt-strategy.service";
       }
     })
   ],
-  providers: [JwtStrategyService]
+  providers: [
+    JwtStrategyService,
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard }
+  ]
 })
 export class AuthModule {}
