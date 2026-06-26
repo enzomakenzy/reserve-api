@@ -1,5 +1,4 @@
 import { RESERVATIONS_PER_PAGE } from "@/infra/constants/reservations-per-page";
-import { RESOURCES_PER_PAGE } from "@/infra/constants/resources-per-page";
 import { PrismaService } from "@/infra/database/prisma/prisma.service";
 import { Reservation, CreateReservationData } from "@/modules/reservations/entities/reservation";
 import { FilterReservationParams, ReservationsRepository } from "@/modules/reservations/repositories/reservations.repository";
@@ -27,7 +26,7 @@ export class PrismaReservationsRepository implements ReservationsRepository {
       this.prisma.reservation.findMany({
         where: { userId, status },
         take: RESERVATIONS_PER_PAGE,
-        skip: (page - 1) * RESOURCES_PER_PAGE
+        skip: (page - 1) * RESERVATIONS_PER_PAGE
       }),
 
       this.prisma.reservation.count({ where: { userId, status } })
