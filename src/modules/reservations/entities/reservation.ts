@@ -35,16 +35,16 @@ export class Reservation {
     resourceId: string;
     createdAt: Date;
   }) {
-    const revervation = new Reservation();
+    const reservation = new Reservation();
 
-    revervation.id = data.id;
-    revervation.startDate = data.startDate;
-    revervation.endDate = data.endDate;
-    revervation.status = data.status;
-    revervation.userId = data.userId;
-    revervation.resourceId = data.resourceId;
-    revervation.createdAt = data.createdAt;
+    reservation.id = data.id;
+    reservation.startDate = data.startDate;
+    reservation.endDate = data.endDate;
+    reservation.status = data.status;
+    reservation.userId = data.userId;
+    reservation.resourceId = data.resourceId;
+    reservation.createdAt = data.createdAt;
 
-    return revervation;
+    return reservation;
   }
 }
