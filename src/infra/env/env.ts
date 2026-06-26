@@ -5,7 +5,7 @@ export const envSchema = z.object({
   PORT: z.coerce.number().default(3333),
   DATABASE_URL: z.url(),
   DATABASE_SCHEMA: z.string().optional(),
-  JWT_SECRET: z.coerce.string()
+  JWT_SECRET: z.string()
 });
 
 export type EnvDTO = z.infer<typeof envSchema>;
