@@ -1,4 +1,4 @@
-import { Controller, HttpCode, NotFoundException, Param, Patch, UnauthorizedException, UsePipes } from "@nestjs/common";
+import { BadRequestException, Controller, HttpCode, NotFoundException, Param, Patch, UnauthorizedException, UsePipes } from "@nestjs/common";
 import { CancelReservationUseCase } from "../use-cases/cancel-reservation.use-case";
 import { UserNotFoundError } from "@/modules/users/use-cases/errors/user-not-found.error";
 import { ReservationNotFoundError } from "../use-cases/errors/reservation-not-found.error";
@@ -10,6 +10,7 @@ import { Roles } from "@/infra/auth/roles.decorator";
 import { type IdParamDto, idParamSchema } from "@/infra/https/dtos/id-param.dto";
 import { CurrentUser } from "@/infra/auth/current-user.decorator";
 import { type UserPayload } from "@/infra/auth/jwt-strategy.service";
+import { ReservationCompletedOrCanceled } from "../entities/errors/reservation-completed-or-canceled.error";
 
 @Controller("/reservations/cancel/:id")
 @ApiTags("reservations")
@@ -41,6 +42,10 @@ export class CancelReservationController {
 
       if (error instanceof UnauthorizedReservationAccessError) {
         throw new UnauthorizedException(error.message);
+      }
+
+      if (error instanceof ReservationCompletedOrCanceled) {
+        throw new BadRequestException(error.message);
       }
       
       throw error;

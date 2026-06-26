@@ -9,6 +9,10 @@ import { FetchUserReservationsController } from "./controllers/fetch-user-reserv
 import { FetchUserReservationsUseCase } from "./use-cases/fetch-user-reservations.use-case";
 import { CancelReservationController } from "./controllers/cancel-reservation.controller";
 import { CancelReservationUseCase } from "./use-cases/cancel-reservation.use-case";
+import { FetchAllReservationsController } from "./controllers/fetch-all-reservations.controller";
+import { FetchAllReservationUseCase } from "./use-cases/fetch-all-reservations.use-case";
+import { FetchResourcesScheduleController } from "./controllers/fetch-resources-schedule.controller";
+import { FetchResourcesScheduleUseCase } from "./use-cases/fetch-resources-schedule.use-case";
 import { UpdateReservationStatusCron } from "./cron/update-reservation-status-cron.service";
 
 @Module({
@@ -19,12 +23,16 @@ import { UpdateReservationStatusCron } from "./cron/update-reservation-status-cr
   controllers: [
     CreateReservationController,
     FetchUserReservationsController,
-    CancelReservationController
+    CancelReservationController,
+    FetchAllReservationsController,
+    FetchResourcesScheduleController
   ],
   providers: [
     CreateReservationUseCase,
     FetchUserReservationsUseCase,
     CancelReservationUseCase,
+    FetchAllReservationUseCase,
+    FetchResourcesScheduleUseCase,
     UpdateReservationStatusCron,
 
     { provide: ReservationsRepository, useClass: PrismaReservationsRepository }
