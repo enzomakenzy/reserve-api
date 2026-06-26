@@ -1,6 +1,4 @@
-import { JwtAuthGuard } from "@/infra/auth/jwt-auth.guard";
-import { RolesGuard } from "@/infra/auth/roles.guard";
-import { BadRequestException, Body, Controller, HttpCode, NotFoundException, Post, UseGuards, UsePipes } from "@nestjs/common";
+import { BadRequestException, Body, Controller, HttpCode, NotFoundException, Post } from "@nestjs/common";
 import { CreateReservationUseCase } from "../use-cases/create-reservation.use-case";
 import { ZodValidationPipe } from "@/infra/pipes/zod-validation.pipe";
 import { type CreateReservationBodyDTO, createReservationBodySchema } from "../dtos/create-reservation.dto";
@@ -11,19 +9,23 @@ import { ResourceAlreadyUsedError } from "../use-cases/errors/resource-already-u
 import { UserNotFoundError } from "@/modules/users/use-cases/errors/user-not-found.error";
 import { ResourceNotFoundError } from "@/modules/resources/use-cases/errors/resource-not-found.error";
 import { Roles } from "@/infra/auth/roles.decorator";
+import { CurrentUser } from "@/infra/auth/current-user.decorator";
+import { type UserPayload } from "@/infra/auth/jwt-strategy.service";
 
 @Controller("/reservations")
-@UseGuards(JwtAuthGuard, RolesGuard)
 export class CreateReservationController {
   constructor(private createReservationUseCase: CreateReservationUseCase) {}
 
   @Post()
   @HttpCode(201)
   @Roles("ADMIN", "COMMON")
-  @UsePipes(new ZodValidationPipe(createReservationBodySchema))
-  async handle(@Body() body: CreateReservationBodyDTO) {
+  async handle(
+    @Body(new ZodValidationPipe(createReservationBodySchema)) body: CreateReservationBodyDTO, 
+    @CurrentUser() user: UserPayload
+  ) {
     try {
-      const { startDate, endDate, resourceId, userId } = body;
+      const { startDate, endDate, resourceId } = body;
+      const { sub: userId } = user;
 
       await this.createReservationUseCase.execute({
         startDate,

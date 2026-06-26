@@ -9,7 +9,7 @@ import { ResourceFactory } from "@test/factories/make-resource";
 import { UserFactory } from "@test/factories/make-user";
 import request from "supertest";
 
-describe("Cancel Reservation (E2E)", async () => {
+describe("Cancel Reservation (E2E)", () => {
   let app: INestApplication;
   let userFactory: UserFactory;
   let resourceFactory: ResourceFactory;

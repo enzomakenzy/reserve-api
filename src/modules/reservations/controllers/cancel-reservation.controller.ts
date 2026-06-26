@@ -31,6 +31,8 @@ export class CancelReservationController {
       if (error instanceof UnauthorizedReservationAccessError) {
         throw new UnauthorizedException(error.message);
       }
+      
+      throw error;
     }
   }
 }

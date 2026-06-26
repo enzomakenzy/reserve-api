@@ -1,7 +1,6 @@
 import z from "zod";
 
 export const fetchUserReservationsQuerySchema = z.object({
-  userId: z.uuid("Invalid id"),
   page: z
     .coerce
     .number("The page must be a number")
