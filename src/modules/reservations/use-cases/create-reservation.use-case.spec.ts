@@ -25,6 +25,7 @@ describe("Create Reservation Use Case", () => {
     sut = new CreateReservationUseCase(reservationRepository, usersRepository, resourcesRepository);
 
     vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-02-01T00:00:00Z"));
   });
 
   afterEach(() => {
@@ -33,14 +34,12 @@ describe("Create Reservation Use Case", () => {
   });
 
   it("should be able to create a new reservation", async () => {
-    vi.setSystemTime(new Date(2026, 1, 1, 0));
-
     const user = await usersRepository.create(makeUser());
     const resource = await resourcesRepository.create(makeResource());
 
     const { reservation } = await sut.execute({
-      startDate: new Date(2026, 1, 1, 10),
-      endDate: new Date(2026, 1, 1, 12),
+      startDate: new Date("2026-02-01T10:00:00Z"),
+      endDate: new Date("2026-02-01T12:00:00Z"),
       userId: user.id,
       resourceId: resource.id
     });
@@ -53,14 +52,12 @@ describe("Create Reservation Use Case", () => {
   });
 
   it("should not be able if user not exist", async () => {
-    vi.setSystemTime(new Date(2026, 1, 1, 0));
-
     const resource = await resourcesRepository.create(makeResource());
 
     await expect(
       sut.execute({
-        startDate: new Date(2026, 1, 1, 10),
-        endDate: new Date(2026, 1, 1, 12),
+        startDate: new Date("2026-02-01T10:00:00Z"),
+        endDate: new Date("2026-02-01T12:00:00Z"),
         userId: "invalid-id",
         resourceId: resource.id
       })
@@ -68,14 +65,12 @@ describe("Create Reservation Use Case", () => {
   });
 
   it("should not be able if resource not exist", async () => {
-    vi.setSystemTime(new Date(2026, 1, 1, 0));
-
     const user = await usersRepository.create(makeUser());
 
     await expect(
       sut.execute({
-        startDate: new Date(2026, 1, 1, 10),
-        endDate: new Date(2026, 1, 1, 12),
+        startDate: new Date("2026-02-01T10:00:00Z"),
+        endDate: new Date("2026-02-01T12:00:00Z"),
         userId: user.id,
         resourceId: "invalid-id"
       })
@@ -83,15 +78,13 @@ describe("Create Reservation Use Case", () => {
   });
 
   it("should not be able if the resource is inactive", async () => {
-    vi.setSystemTime(new Date(2026, 1, 1, 0));
-
     const user = await usersRepository.create(makeUser());
     const resource = await resourcesRepository.create(makeResource({ isActive: false }));
 
     await expect(
       sut.execute({
-        startDate: new Date(2026, 1, 1, 10),
-        endDate: new Date(2026, 1, 1, 12),
+        startDate: new Date("2026-02-01T10:00:00Z"),
+        endDate: new Date("2026-02-01T12:00:00Z"),
         userId: user.id,
         resourceId: resource.id
       })
@@ -99,14 +92,12 @@ describe("Create Reservation Use Case", () => {
   });
 
   it("should not be able if resource is already being used", async () => {
-    vi.setSystemTime(new Date(2026, 1, 1, 0));
-
     const user1 = await usersRepository.create(makeUser());
     const resource = await resourcesRepository.create(makeResource());
 
     await sut.execute({
-      startDate: new Date(2026, 1, 1, 10),
-      endDate: new Date(2026, 1, 1, 12),
+      startDate: new Date("2026-02-01T10:00:00Z"),
+      endDate: new Date("2026-02-01T12:00:00Z"),
       userId: user1.id,
       resourceId: resource.id
     });
@@ -115,8 +106,8 @@ describe("Create Reservation Use Case", () => {
 
     await expect(
       sut.execute({
-        startDate: new Date(2026, 1, 1, 11),
-        endDate: new Date(2026, 1, 1, 13),
+        startDate: new Date("2026-02-01T11:00:00Z"),
+        endDate: new Date("2026-02-01T13:00:00Z"),
         userId: user2.id,
         resourceId: resource.id
       })
@@ -124,15 +115,13 @@ describe("Create Reservation Use Case", () => {
   });
 
   it("should not be able if the dates are in the past", async () => {
-    vi.setSystemTime(new Date(2026, 1, 1, 0));
-
     const user = await usersRepository.create(makeUser());
     const resource = await resourcesRepository.create(makeResource());
 
     await expect(
       sut.execute({
-        startDate: new Date(2025, 1, 1, 11),
-        endDate: new Date(2025, 1, 1, 13),
+        startDate: new Date("2025-02-01T11:00:00Z"),
+        endDate: new Date("2025-02-01T13:00:00Z"),
         userId: user.id,
         resourceId: resource.id
       })
@@ -140,15 +129,13 @@ describe("Create Reservation Use Case", () => {
   });
 
   it("should not be able if the start date is after end date", async () => {
-    vi.setSystemTime(new Date(2026, 1, 1, 0));
-
     const user = await usersRepository.create(makeUser());
     const resource = await resourcesRepository.create(makeResource());
 
     await expect(
       sut.execute({
-        startDate: new Date(2026, 1, 1, 15),
-        endDate: new Date(2026, 1, 1, 12),
+        startDate: new Date("2026-02-01T15:00:00Z"),
+        endDate: new Date("2026-02-01T12:00:00Z"),
         userId: user.id,
         resourceId: resource.id
       })
