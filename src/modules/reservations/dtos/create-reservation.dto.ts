@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";;
 
 export const createReservationBodySchema = z.object({
   startDate: z.coerce.date("Invalid start date"),
