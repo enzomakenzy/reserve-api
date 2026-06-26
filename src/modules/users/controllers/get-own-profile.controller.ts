@@ -8,7 +8,7 @@ import { GetOwnProfileDoc } from "../docs/get-own-profile.doc";
 import { CurrentUser } from "@/infra/auth/current-user.decorator";
 import { type UserPayload } from "@/infra/auth/jwt-strategy.service";
 
-@Controller("/users/me/:id")
+@Controller("/users/me")
 @ApiTags("users")
 export class GetOwnProfileController {
   constructor(private getOwnProfileUseCase: GetOwnProfileUseCase) {}

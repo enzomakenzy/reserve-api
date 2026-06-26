@@ -36,7 +36,7 @@ describe("Get Own Profile (E2E)", () => {
     });
 
     const result = await request(app.getHttpServer())
-      .get(`/users/me/${user.id}`)
+      .get("/users/me")
       .set("Authorization", `Bearer ${accessToken}`);
 
     expect(result.statusCode).toEqual(200);
