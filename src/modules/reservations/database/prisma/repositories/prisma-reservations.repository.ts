@@ -1,4 +1,4 @@
-import { RESERVATIONS_PER_PAGE } from "@/infra/constants/reservations-per-page";
+import { RESERVATIONS_PER_PAGE } from "@/common/constants/reservations-per-page";
 import { PrismaService } from "@/infra/database/prisma/prisma.service";
 import { Reservation, CreateReservationData } from "@/modules/reservations/entities/reservation";
 import { FilterReservationParams, ReservationsRepository } from "@/modules/reservations/repositories/reservations.repository";

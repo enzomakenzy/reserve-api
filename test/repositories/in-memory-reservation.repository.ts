@@ -1,4 +1,4 @@
-import { RESERVATIONS_PER_PAGE } from "@/infra/constants/reservations-per-page";
+import { RESERVATIONS_PER_PAGE } from "@/common/constants/reservations-per-page";
 import { CreateReservationData, Reservation } from "@/modules/reservations/entities/reservation";
 import { FilterReservationParams, ReservationsRepository } from "@/modules/reservations/repositories/reservations.repository";
 import { randomUUID } from "crypto";

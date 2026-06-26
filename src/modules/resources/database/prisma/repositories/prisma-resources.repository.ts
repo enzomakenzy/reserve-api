@@ -1,6 +1,6 @@
 import { Prisma } from "@/generated/prisma/client";
 import { PrismaService } from "@/infra/database/prisma/prisma.service";
-import { RESOURCES_PER_PAGE } from "@/infra/constants/resources-per-page";
+import { RESOURCES_PER_PAGE } from "@/common/constants/resources-per-page";
 import { CreateResourceData, Resource } from "@/modules/resources/entities/resource";
 import { FilterResourceParams, ResourcesRepository } from "@/modules/resources/repositories/resources.repository";
 import { Injectable } from "@nestjs/common";

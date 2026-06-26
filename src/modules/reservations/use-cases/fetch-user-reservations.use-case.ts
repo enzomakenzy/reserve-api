@@ -3,7 +3,7 @@ import { ReservationsRepository } from "../repositories/reservations.repository"
 import { UsersRepository } from "@/modules/users/repositories/users.repository";
 import { Reservation, ReservationStatus } from "../entities/reservation";
 import { UserNotFoundError } from "@/modules/users/use-cases/errors/user-not-found.error";
-import { RESERVATIONS_PER_PAGE } from "@/infra/constants/reservations-per-page";
+import { RESERVATIONS_PER_PAGE } from "@/common/constants/reservations-per-page";
 
 interface FetchUserReservationsUseCaseRequest {
   userId: string;
