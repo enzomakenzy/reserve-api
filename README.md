@@ -273,7 +273,6 @@ npm run test:cov
 | `npm run start:prod`| Inicia o build de produção               |
 | `npm run test`      | Executa testes unitários                 |
 | `npm run test:e2e`  | Executa testes end-to-end                |
-| `npm run test:cov`  | Executa testes com relatório de cobertura|
 | `npm run lint`      | Verifica e corrige problemas de lint     |
 
 ---
