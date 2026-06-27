@@ -201,7 +201,7 @@ A documentação interativa do Swagger permite testar todos os endpoints diretam
 
 | Método | Rota                    | Descrição                        | Acesso  |
 | ------ | ----------------------- | -------------------------------- | ------- |
-| POST   | `/users`                | Registrar usuário comum          | Público |
+| POST   | `/users/common`         | Registrar usuário comum          | Público |
 | POST   | `/users/admin`          | Registrar administrador          | ADMIN   |
 | GET    | `/users/me`             | Obter perfil do usuário logado   | Autenticado |
 
