@@ -285,9 +285,3 @@ npm run test:cov
 - **Conflitos de horário são detectados** — dois usuários não podem reservar o mesmo recurso no mesmo período.
 - **Somente o dono da reserva pode cancelá-la** (ou um admin).
 - **O endpoint de agenda** (`/resources/:id/schedule`) retorna apenas os blocos de horário ocupados, **sem expor quem realizou a reserva** — protegendo a privacidade dos usuários.
-
----
-
-## 📄 Licença
-
-Este projeto está sob licença privada (UNLICENSED).
